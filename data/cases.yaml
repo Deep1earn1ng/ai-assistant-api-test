@@ -1,0 +1,24 @@
+# 数据驱动的用例集，后续可扩展成参数化
+- id: C001
+  name: 正常提问
+  payload:
+    query: "工单关闭需要谁审批"
+  expect_status: 200
+
+- id: C002
+  name: 空问题
+  payload:
+    query: ""
+  expect_status: 400
+
+- id: C003
+  name: 超长问题
+  payload:
+    query: "修复" 
+  expect_status: 400
+
+- id: C004
+  name: 知识库外问题
+  payload:
+    query: "今天食堂几点开饭"
+  expect_status: 200
