@@ -8,7 +8,7 @@ import pytest
 def test_response_time(base_url, headers):
     """单次问答响应时间应可控"""
     start = time.time()
-    requests.post(base_url + "/api/qa", json={"query": "安全阀校验周期"}, headers=headers, timeout=60)
+    requests.post(base_url + "/api/qa", json={"query": "压力阀校验周期"}, headers=headers, timeout=60)
     cost = time.time() - start
     assert cost < 10, "单次问答超过 10 秒，需排查检索或生成链路"
 
